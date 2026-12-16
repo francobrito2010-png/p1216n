@@ -81,5 +81,30 @@
 
   ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
 
+  // la pizza sale del horno con el scroll
+  (() => {
+    const sc = $('#forno-scena'), pala = $('#pala'), suelo = $('#fn-suelo'), vapor = $('#vapore');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const c = x => Math.min(1, Math.max(0, x)), suave = x => x * x * (3 - 2 * x);
+    let meta = 0, p = -1, raf = 0;
+    function pintar() {
+      p = p < 0 || quieto ? meta : p + (meta - p) * .16;
+      if (Math.abs(meta - p) < .001) p = meta;
+      const e = suave(p), s = .42 + .58 * e, y = 450 + 190 * e;
+      pala.setAttribute('transform', `translate(400 ${y}) scale(${s}) translate(-400 -640)`);
+      pala.style.opacity = c(p / .12);
+      suelo.setAttribute('y', 520 - 620 * suave(c((p - .4) / .4)));
+      if (vapor) vapor.style.opacity = c((p - .7) / .25);
+      raf = p === meta ? 0 : requestAnimationFrame(pintar);
+    }
+    function medir() {
+      const r = sc.getBoundingClientRect(), total = r.height - innerHeight;
+      meta = quieto || total <= 0 ? 1 : c((-r.top / total - .06) / .76);
+      if (!raf) raf = requestAnimationFrame(pintar);
+    }
+    addEventListener('scroll', medir, { passive: true }); addEventListener('resize', medir);
+    medir();
+  })();
+
   aplicar();
 })();
