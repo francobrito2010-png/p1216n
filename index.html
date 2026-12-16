@@ -20,11 +20,11 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Nuvola Pizzaria","servesCuisine":["Pizza","Italian"],"priceRange":"15-20 €","telephone":"+351213961909","address":{"@type":"PostalAddress","streetAddress":"R. Azedo Gneco 74B","postalCode":"1350-039","addressLocality":"Lisboa","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":38.7161983,"longitude":-9.1680881},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"18:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"12:00","closes":"22:00"}],"acceptsReservations":"https://reservation.umai.io/en/widget/nuvola-pizzeria","sameAs":["https://www.instagram.com/nuvola.lisboa/"]}</script>
 <script src="js/frame-guard.js"></script>
-<script src="js/textos.js?v=3" defer></script>
-<script src="js/app.js?v=4" defer></script>
+<script src="js/textos.js?v=5" defer></script>
+<script src="js/app.js?v=5" defer></script>
 </head>
 <body>
 <noscript><p>Nuvola Pizzaria · R. Azedo Gneco 74B, Lisboa · <a href="tel:+351213961909">+351 21 396 1909</a></p></noscript>
@@ -87,27 +87,16 @@
   </div>
 </section>
 
-<section class="forno dark" id="forno-scena" aria-labelledby="forno-t">
-  <div class="fisso">
-    <div class="ft"><span class="it" lang="it" aria-hidden="true">Dal forno</span><h2 id="forno-t" data-t="forno_t"></h2><p data-t="forno_p"></p></div>
-    <svg id="fornoSvg" viewBox="0 0 1024 1840" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="fn-bocca-clip" clipPathUnits="userSpaceOnUse"><path d="M186 752V660C200 480 824 480 832 660V752Z"/><rect id="fn-suelo" x="-400" y="752" width="1900" height="2400"/></clipPath>
-        <radialGradient id="fn-luce"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".5"/><stop offset=".55" stop-color="#ff6a1a" stop-opacity=".16"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
-      </defs>
-      <image href="img/forno-real.webp" width="1024" height="960"/>
-      <ellipse id="fuoco" cx="510" cy="645" rx="360" ry="190" fill="url(#fn-luce)"/>
-      <g clip-path="url(#fn-bocca-clip)">
-        <g id="pala">
-          <image href="img/pala-real.webp" width="1024" height="1536"/>
-          <g id="vapore" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="16">
-            <path d="M400 210C350 130 450 90 395 0S430 -150 390 -220"/>
-            <path d="M525 180C580 100 470 50 530 -40S495 -190 540 -270"/>
-            <path d="M650 220C610 140 700 100 655 10S690 -130 650 -200"/>
-          </g>
-        </g>
-      </g>
-    </svg>
+<section class="forno dark" id="forno-scena">
+  <div class="fz-fijo">
+    <div class="fz-fondo"><picture><source media="(orientation:landscape)" srcset="img/cine-pc.webp"><img src="img/cine-movil.webp" alt="" loading="lazy" data-alt="Forno de cobre com chama|Copper oven with a live flame"></picture></div>
+    <div class="fz-arma"><img src="img/arma-1.webp" alt="" loading="lazy"><img src="img/arma-2.webp" alt="" loading="lazy"><img src="img/arma-3.webp" alt="" loading="lazy"><img src="img/arma-4.webp" alt="" loading="lazy"></div>
+    <div class="fz-pala"><img src="img/pala-real.webp" alt="" loading="lazy" data-alt="Pizza margherita a sair do forno|Margherita pizza coming out of the oven"><i></i><i></i><i></i></div>
+    <ol class="fz-pasos">
+      <li><small>01</small><span data-t="forno_1"></span></li><li><small>02</small><span data-t="forno_2"></span></li><li><small>03</small><span data-t="forno_3"></span></li>
+      <li><small>04</small><span data-t="forno_4"></span></li><li><small>05</small><span data-t="forno_5"></span></li><li><small>06</small><span data-t="forno_6"></span></li>
+    </ol>
+    <div class="fz-fin"><b lang="it">Margherita</b><span data-t="forno_fim"></span></div>
   </div>
 </section>
 <div class="maiolica" aria-hidden="true"></div>

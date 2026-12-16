@@ -81,28 +81,58 @@
 
   ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
 
-  // la pizza sale del horno con el scroll
+  // la pizza se arma y sale del horno con el scroll
   (() => {
-    const sc = $('#forno-scena'), pala = $('#pala'), suelo = $('#fn-suelo'), vapor = $('#vapore');
+    const sc = $('#forno-scena'), fijo = $('.fz-fijo'), fondo = $('.fz-fondo'), pala = $('.fz-pala'), fin = $('.fz-fin');
+    const caja = $('.fz-arma'), arma = $$('.fz-arma img'), pasos = $$('.fz-pasos li');
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const c = x => Math.min(1, Math.max(0, x)), suave = x => x * x * (3 - 2 * x);
+    const c = x => Math.min(1, Math.max(0, x));
+    const t = (p, a, b) => { const x = c((p - a) / (b - a)); return x * x * (3 - 2 * x) };
+    const mix = (a, b, x) => a + (b - a) * x;
+    function boca(W, H) {
+      const [iw, ih, x0, x1, y0, y1] = matchMedia('(orientation:landscape)').matches ? [1536, 1024, 140, 1404, 284, 704] : [1024, 1536, 17, 1007, 382, 880];
+      const k = Math.max(W / iw, H / ih), ox = (W - iw * k) / 2, oy = (H - ih * k) / 2;
+      return { w: (x1 - x0) * k, cx: ox + (x0 + x1) / 2 * k, top: oy + y0 * k, suelo: oy + y1 * k };
+    }
+    function pintar(p) {
+      const W = fijo.clientWidth, H = fijo.clientHeight, b = boca(W, H);
+      const q = c((p - .7) / .25), e = t(q, 0, 1);
+      const s = mix(Math.min(b.w, W) * .36, Math.min(W * 1.08, H * .9), e * e * .55 + e * .45) / 680;
+      pala.style.transform = `translate(${mix(b.cx, W / 2, e) - 516 * s}px,${mix(b.suelo - (b.suelo - b.top) * .3, H * .45, e) - 250 * s}px) scale(${s})`;
+      pala.style.opacity = t(q, 0, .1);
+      pala.style.filter = q < .45 ? `brightness(${mix(.6, 1, t(q, 0, .45))})` : 'none';
+      fijo.classList.toggle('humo', q > .6);
+      fin.style.opacity = t(q, .75, .95);
+      fondo.style.opacity = t(p, .52, .61) * (1 - .5 * t(q, .35, 1));
+      fondo.style.transform = `scale(${1 + .16 * e})`;
+      const vuelo = t(p, .57, .69), fuera = 1 - t(p, .67, .71);
+      arma[0].style.opacity = fuera;
+      arma[1].style.opacity = (p > .08 ? 1 : 0) * fuera;
+      arma[1].style.clipPath = `circle(${71 * t(p, .08, .23)}% at 50% 50%)`;
+      arma[2].style.opacity = t(p, .24, .32) * fuera;
+      arma[2].style.transform = `scale(${mix(1.22, 1, t(p, .24, .36))})`;
+      arma[3].style.opacity = t(p, .39, .47) * fuera;
+      arma[3].style.transform = `scale(${mix(1.28, 1, t(p, .39, .51))})`;
+      const k = mix(1, b.w * .34 / caja.clientWidth, vuelo);
+      caja.style.transform = `translate(${(b.cx - W / 2) * vuelo}px,${(b.suelo - (b.suelo - b.top) * .28 - H * .48) * vuelo}px) scale(${k},${k * mix(1, .42, vuelo)}) rotate(${40 * vuelo}deg)`;
+      const n = p < .08 ? 0 : p < .24 ? 1 : p < .39 ? 2 : p < .55 ? 3 : p < .88 ? 4 : 5;
+      pasos.forEach((li, i) => li.classList.toggle('on', i === n));
+      sc.dataset.p = p.toFixed(2);
+    }
     let meta = 0, p = -1, raf = 0;
-    function pintar() {
-      p = p < 0 || quieto ? meta : p + (meta - p) * .16;
+    function paso() {
+      p = p < 0 || quieto ? meta : p + (meta - p) * .22;
       if (Math.abs(meta - p) < .001) p = meta;
-      const e = suave(p), s = .4 + .35 * e, y = 655 + 250 * e;
-      pala.setAttribute('transform', `translate(512 ${y}) scale(${s}) translate(-516 -250)`);
-      pala.style.opacity = c(p / .12);
-      suelo.setAttribute('y', 752 - 1000 * suave(c((p - .4) / .4)));
-      if (vapor) vapor.style.opacity = c((p - .7) / .25);
-      raf = p === meta ? 0 : requestAnimationFrame(pintar);
+      pintar(p);
+      raf = p === meta ? 0 : requestAnimationFrame(paso);
     }
     function medir() {
-      const r = sc.getBoundingClientRect(), total = r.height - innerHeight;
-      meta = quieto || total <= 0 ? 1 : c((-r.top / total - .06) / .76);
-      if (!raf) raf = requestAnimationFrame(pintar);
+      const r = sc.getBoundingClientRect(), total = r.height - fijo.clientHeight;
+      meta = quieto || total <= 0 ? 1 : c(-r.top / total);
+      if (!raf) raf = requestAnimationFrame(paso);
     }
-    addEventListener('scroll', medir, { passive: true }); addEventListener('resize', medir);
+    addEventListener('scroll', medir, { passive: true });
+    addEventListener('resize', () => { p = -1; medir() });
     medir();
   })();
 
