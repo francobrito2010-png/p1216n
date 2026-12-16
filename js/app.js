@@ -90,10 +90,10 @@
     function pintar() {
       p = p < 0 || quieto ? meta : p + (meta - p) * .16;
       if (Math.abs(meta - p) < .001) p = meta;
-      const e = suave(p), s = .42 + .58 * e, y = 450 + 190 * e;
-      pala.setAttribute('transform', `translate(400 ${y}) scale(${s}) translate(-400 -640)`);
+      const e = suave(p), s = .4 + .35 * e, y = 655 + 250 * e;
+      pala.setAttribute('transform', `translate(512 ${y}) scale(${s}) translate(-516 -250)`);
       pala.style.opacity = c(p / .12);
-      suelo.setAttribute('y', 520 - 620 * suave(c((p - .4) / .4)));
+      suelo.setAttribute('y', 752 - 1000 * suave(c((p - .4) / .4)));
       if (vapor) vapor.style.opacity = c((p - .7) / .25);
       raf = p === meta ? 0 : requestAnimationFrame(pintar);
     }
