@@ -20,10 +20,10 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Nuvola Pizzaria","servesCuisine":["Pizza","Italian"],"priceRange":"15-20 €","telephone":"+351213961909","address":{"@type":"PostalAddress","streetAddress":"R. Azedo Gneco 74B","postalCode":"1350-039","addressLocality":"Lisboa","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":38.7161983,"longitude":-9.1680881},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"18:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"12:00","closes":"22:00"}],"acceptsReservations":"https://reservation.umai.io/en/widget/nuvola-pizzeria","sameAs":["https://www.instagram.com/nuvola.lisboa/"]}</script>
 <script src="js/frame-guard.js"></script>
-<script src="js/textos.js" defer></script>
+<script src="js/textos.js?v=2" defer></script>
 <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -58,7 +58,8 @@
 <section class="hero dark" id="inicio">
   <div class="arcos">
     <video muted loop playsinline autoplay poster="img/hero.jpg" src="video/hero.mp4" aria-hidden="true"></video>
-    <img class="lado" src="img/horno.webp" alt="" fetchpriority="low">
+    <img class="lado l1" src="img/horno.webp" alt="" fetchpriority="low">
+    <img class="lado l2" src="img/al-horno.webp" alt="" fetchpriority="low">
   </div>
   <div class="txt">
     <span class="kicker" data-t="hero_kicker"></span>
@@ -67,12 +68,13 @@
     <span class="estado" id="estado"></span>
   </div>
 </section>
+<div class="tenda" aria-hidden="true"></div>
 
 <section class="s" id="historia">
   <div class="wrap dos">
     <div class="marco rv"><figure class="arco"><img src="img/masa.webp" data-alt="Pizzaiolo a lançar a massa|Pizzaiolo tossing the dough" alt="" loading="lazy"></figure></div>
     <div class="hist rv">
-      <span class="kicker" data-t="s_historia"></span>
+      <span class="it" lang="it" aria-hidden="true">La storia</span>
       <h2 data-t="historia_t"></h2>
       <p data-t="historia_p1"></p>
       <p data-t="historia_p2"></p>
@@ -85,9 +87,10 @@
   </div>
 </section>
 
+<div class="maiolica" aria-hidden="true"></div>
 <section class="s dark" id="estrelas">
   <div class="wrap">
-    <div class="head rv"><span class="kicker" data-t="s_estrela"></span><h2 data-t="estrela_t"></h2><p data-t="estrela_p"></p></div>
+    <div class="head rv"><span class="it" lang="it" aria-hidden="true">Le preferite</span><h2 data-t="estrela_t"></h2><p data-t="estrela_p"></p></div>
     <div class="estrellas">
       <article class="rv"><figure class="arco"><img src="img/mortadella.webp" alt="Mortadella &amp; Pistáchio" loading="lazy"></figure><h3 data-t="e1_n"></h3><span class="precio">17 €</span><p data-t="e1_p"></p></article>
       <article class="rv"><figure class="arco"><img src="img/trufas.webp" alt="Trufas" loading="lazy"></figure><h3 data-t="e2_n"></h3><span class="precio">18 €</span><p data-t="e2_p"></p></article>
@@ -96,9 +99,9 @@
   </div>
 </section>
 
-<section class="s dark" id="carta" style="background:#0e2322">
+<section class="s" id="carta">
   <div class="wrap">
-    <div class="head rv"><span class="kicker" data-t="s_carta"></span><h2 data-t="carta_t"></h2><p data-t="carta_p"></p></div>
+    <div class="head rv"><span class="it" lang="it" aria-hidden="true">Il menù</span><h2 data-t="carta_t"></h2><p data-t="carta_p"></p></div>
     <a class="hoja rv" id="hoja" href="img/carta.webp"><img src="img/carta.webp" width="2481" height="4968" loading="lazy" data-alt="Carta completa da Nuvola com preços|Full Nuvola menu with prices" alt=""></a>
     <p class="hint" data-t="carta_hint"></p>
     <p class="almoco" data-t="almoco"></p>
@@ -107,7 +110,7 @@
 
 <section class="s" id="galeria">
   <div class="wrap">
-    <div class="head rv"><span class="kicker" data-t="s_galeria"></span><h2 data-t="galeria_t"></h2></div>
+    <div class="head rv"><span class="it" lang="it" aria-hidden="true">Cartoline</span><h2 data-t="galeria_t"></h2></div>
     <div class="carril rv">
       <figure class="arco"><img src="img/noche.webp" alt="" loading="lazy" data-alt="Fachada da Nuvola à noite|Nuvola shopfront at night"></figure>
       <figure class="arco"><img src="img/al-horno.webp" alt="" loading="lazy" data-alt="Pizza a entrar no forno|Pizza going into the oven"></figure>
@@ -124,7 +127,7 @@
 
 <section class="s dark" id="videos">
   <div class="wrap">
-    <div class="head rv"><span class="kicker" data-t="s_videos"></span><h2 data-t="videos_t"></h2></div>
+    <div class="head rv"><span class="it" lang="it" aria-hidden="true">Il cinema</span><h2 data-t="videos_t"></h2></div>
     <div class="feed rv" id="feed">
       <a href="video/a-massa.mp4"><img src="img/reel-a-massa.jpg" alt="" loading="lazy"><span data-t="v1"></span></a>
       <a href="video/carta-nova.mp4"><img src="img/reel-carta-nova.jpg" alt="" loading="lazy"><span data-t="v2"></span></a>
@@ -138,7 +141,7 @@
 
 <section class="s" id="opinioes">
   <div class="wrap">
-    <div class="head rv"><span class="kicker" data-t="s_opinioes"></span><h2 data-t="opinioes_t"></h2>
+    <div class="head rv"><span class="it" lang="it" aria-hidden="true">Dicono di noi</span><h2 data-t="opinioes_t"></h2>
       <div class="nota-top"><b data-t="nota_n">4,9</b><span>Google · <span data-t="nota_l"></span></span></div></div>
     <div class="citas rv">
       <blockquote><q data-t="r1"></q><cite>Antonio Simao · Google</cite></blockquote>
@@ -154,7 +157,7 @@
 <section class="s" id="casa" style="background:var(--crema2)">
   <div class="wrap dos">
     <div class="hist rv">
-      <span class="kicker" data-t="s_casa"></span>
+      <span class="it" lang="it" aria-hidden="true">A casa</span>
       <h2 data-t="casa_t"></h2>
       <p data-t="casa_p"></p>
       <img class="grab" src="img/grabado.png" alt="" loading="lazy" width="1049" height="1118">
@@ -163,10 +166,11 @@
   </div>
 </section>
 
+<div class="maiolica" aria-hidden="true"></div>
 <section class="s dark" id="local">
   <div class="wrap local">
     <div class="ficha rv">
-      <span class="kicker" data-t="s_local"></span>
+      <span class="it" lang="it" aria-hidden="true">Dove siamo</span>
       <h2 data-t="local_t"></h2>
       <p style="margin-top:18px" data-t="local_p"></p>
       <dl>
@@ -184,8 +188,10 @@
 </section>
 </main>
 
+<div class="tenda su" aria-hidden="true"></div>
 <footer>
   <img class="g" src="img/grabado-crema.png" alt="" loading="lazy" width="1049" height="1118">
+  <span class="it" lang="it" aria-hidden="true">Buon appetito</span>
   <img class="l" src="img/logo-crema.png" alt="Nuvola" loading="lazy" width="1116" height="249">
   <p data-t="footer_t"></p>
   <p>R. Azedo Gneco 74B, Campo de Ourique · @nuvola.lisboa</p>
